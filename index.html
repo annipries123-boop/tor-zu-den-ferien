@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Das Tor zu den Ferien</title>
+<meta name="claude:search" content="Weihnachtliches Exit-Game zu quadratischen Gleichungen für eine 10. Klasse. Gruppen öffnen neun Türchen eines Adventskalenders, lösen Rätsel zu Parabelformen, grafischem Lösen, Vieta, pq-Formel, Diskriminante und Textaufgaben und erhalten sofort Rückmeldung. Die Buchstaben ergeben ein Codewort, am Ende gibt es einen persönlichen Übungsplan. Escape Room, Adventskalender, Mathe-Rätsel.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--red:#8c1c2a;--red2:#a8293a;--pine:#1f4d3a;--gold:#e8b64c;--snow:#fffdf8;--ink:#2a1a1c;--mut:#6b5a5c}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--red);color:var(--snow);font:17px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;line-height:1.05;margin:0}
+button,input,select{font:inherit;font-size:17px}
+button{cursor:pointer;border:0;border-radius:14px;min-height:46px;padding:10px 18px;font-weight:800}
+.wrap{max-width:1000px;margin:0 auto;padding:16px max(16px,4vw) 40px}
+header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding-top:8px}
+header h1{font-size:clamp(30px,5vw,48px)}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{background:rgba(255,255,255,.14);border-radius:999px;padding:6px 14px;font-weight:800;font-size:15px}
+.scene{position:relative;margin-top:14px;border-radius:26px;overflow:hidden;background:linear-gradient(#173a2d,#1f4d3a 60%,#24563f);padding:20px clamp(12px,3vw,32px) 110px}
+.scene svg.sky{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.house{position:relative;background:#6e1420;border-radius:18px;padding:18px;box-shadow:0 14px 0 #4c0d16,0 30px 40px rgba(0,0,0,.35);max-width:760px;margin:0 auto}
+.roof{position:relative;height:56px;margin:-74px auto 14px;max-width:820px}
+.roof div{height:100%;background:#4c0d16;clip-path:polygon(6% 100%,50% 0,94% 100%)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.door{position:relative;aspect-ratio:1.45/1;border-radius:12px;background:var(--snow);color:var(--red);display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:Fredoka;box-shadow:inset 0 -6px 0 #e9dccb;transition:transform .15s}
+.door:hover{transform:translateY(-3px)}
+.door .n{font-size:clamp(30px,5.5vw,50px);font-weight:700;line-height:1}
+.door .t{font-family:Nunito;font-size:13px;color:var(--mut);font-weight:700;text-align:center;padding:0 6px}
+.door.open{background:var(--gold);color:var(--ink);box-shadow:inset 0 -6px 0 #c9952f}
+.door.open .n{font-size:clamp(40px,7vw,64px)}
+.door .ok{position:absolute;top:8px;right:10px;font-size:14px;font-family:Nunito;font-weight:800}
+.door.part{background:#fff3d6}
+.gate{margin:18px auto 0;max-width:760px;background:rgba(0,0,0,.22);border-radius:16px;padding:14px;display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:center}
+.slots{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.slot{width:40px;height:48px;border-radius:10px;background:rgba(255,255,255,.12);display:grid;place-items:center;font-family:Fredoka;font-size:26px;color:var(--gold)}
+.slot small{font-family:Nunito;font-size:11px;color:#f2d9dc;display:block;line-height:1}
+.ground{position:absolute;left:0;right:0;bottom:0;height:90px;background:var(--snow);border-radius:50% 50% 0 0/40px 40px 0 0}
+.gbtn{background:var(--gold);color:var(--ink)}
+.ghost{background:rgba(255,255,255,.16);color:var(--snow)}
+.light{background:#f3e9e0;color:var(--ink)}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:22px}
+.rules div{background:rgba(255,255,255,.1);border-radius:16px;padding:14px 16px}
+.rules b{font-family:Fredoka;font-size:20px;color:var(--gold);display:block}
+/* dialog */
+.ov{position:fixed;inset:0;background:rgba(30,8,12,.6);display:none;align-items:flex-start;justify-content:center;padding:16px;overflow:auto;z-index:5}
+.ov.on{display:flex}
+.card{background:var(--snow);color:var(--ink);border-radius:22px;max-width:760px;width:100%;margin:20px 0 40px;overflow:hidden}
+.card .hd{background:var(--red2);color:var(--snow);padding:16px 20px;display:flex;justify-content:space-between;gap:10px;align-items:center}
+.card .hd.g{background:var(--pine)}
+.card .hd h2{font-size:clamp(22px,4vw,30px)}
+.card .bd{padding:18px 20px}
+.intro{font-size:18px;margin:0 0 10px}
+.eq{font-family:Fredoka;font-size:clamp(20px,3.6vw,26px);color:var(--red);margin:6px 0 10px}
+.lock{border:2px solid #eadfd3;border-radius:16px;padding:14px;margin:14px 0}
+.lock.done{border-color:#3c8a5d;background:#eef7f0}
+.lock p{margin:0 0 8px}
+.fields{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.fields label{display:flex;gap:6px;align-items:center;font-weight:800}
+.fields input{width:110px;min-height:46px;border:2px solid #d9c9bb;border-radius:12px;padding:8px 10px;font-size:18px;background:#fff;color:var(--ink)}
+.fields select{min-height:46px;border:2px solid #d9c9bb;border-radius:12px;padding:6px 8px;background:#fff;color:var(--ink)}
+.fields input:focus,.fields select:focus,button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.chk{background:var(--pine);color:#fff}
+.msg{margin-top:8px;font-weight:700;min-height:1.4em}
+.msg.bad{color:#b3261e}.msg.good{color:#2d7a4b}
+.tip{background:#eef3fb;border-radius:14px;padding:12px 14px;margin-top:10px;color:#1f3a63}
+.tip ul{margin:4px 0 0;padding-left:20px}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:space-between;align-items:center;margin-top:14px}
+.tbl{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px 12px;align-items:center;font-size:18px}
+.tbl .k{font-family:Fredoka;color:var(--red);font-size:20px}
+.code{font-family:"Courier New",monospace;background:#f6efe7;border-radius:12px;padding:10px 14px;line-height:1.9;font-size:17px;overflow-x:auto}
+.code span{display:block}
+.graphs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.graphs figure{margin:0;background:#fff;border:2px solid #eadfd3;border-radius:12px;padding:6px;text-align:center}
+.graphs figcaption{font-family:Fredoka;font-size:20px;color:var(--red)}
+.graphs svg{width:100%;height:auto;display:block}
+.big{font-family:Fredoka;font-size:clamp(34px,6vw,52px);color:var(--red);text-align:center;margin:6px 0}
+.plan{display:grid;gap:8px;margin-top:10px}
+.plan div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;background:#f6efe7;border-radius:12px;padding:10px 14px}
+.plan .st{color:#c9952f;font-size:20px;letter-spacing:2px}
+.plan .pg{grid-column:1/-1;font-size:15px;color:var(--mut)}
+.snowf{position:fixed;inset:0;pointer-events:none;z-index:4}
+.snowf i{position:absolute;top:-10px;width:8px;height:8px;border-radius:50%;background:#fff;opacity:.85;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(105vh)}}
+@media(prefers-reduced-motion:reduce){.snowf{display:none}.door{transition:none}}
+footer{margin-top:22px;font-size:14px;color:#f2d9dc;display:flex;gap:12px;flex-wrap:wrap;justify-content:space-between}
+footer button{min-height:40px;font-size:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Das Tor zu den Ferien</h1>
+    <div class="chips"><span class="chip" id="cGroup">Gruppe</span><span class="chip" id="cJoker">Joker ❄❄❄</span><span class="chip" id="cTime">0 min</span></div>
+  </header>
+
+  <section id="start">
+    <div class="rules">
+      <div><b>Die Geschichte</b>Oberwichtel Quadrix hat das Tor zu den Weihnachtsferien verschlossen. Es öffnet sich nur mit einem geheimen Codewort.</div>
+      <div><b>Neun Türchen</b>Hinter jedem Türchen wartet ein Rätsel mit Schlössern. Öffnet ihr alle Schlösser, erscheint ein Buchstabe.</div>
+      <div><b>Im Heft rechnen</b>Alle rechnen im Heft mit. GeoGebra dürft ihr benutzen. Ihr gebt nur die Ergebnisse ein.</div>
+      <div><b>Drei Joker</b>Steckt ihr fest, holt euch einen Tipp. Jeder Tipp kostet einen Joker.</div>
+      <div><b>Ein iPad pro Gruppe</b>Gebt alle Ergebnisse auf demselben iPad ein. Nur dort wird euer Spielstand gespeichert.</div>
+      <div><b>Das Codewort</b>Jedes offene Türchen zeigt einen Buchstaben. Ordnet sie nach den Türchen-Nummern 1 bis 9.</div>
+    </div>
+    <div class="gate" style="margin-top:18px">
+      <label for="gName" style="font-weight:800">Euer Gruppenname</label>
+      <input id="gName" maxlength="30" style="min-height:46px;border-radius:12px;border:0;padding:8px 12px;font-size:17px;width:240px" placeholder="z. B. Die Parabel-Profis">
+      <button class="gbtn" id="go">Los geht’s</button>
+    </div>
+  </section>
+
+  <section id="game" hidden>
+    <div class="scene">
+      <svg class="sky" viewBox="0 0 100 60" preserveAspectRatio="none" aria-hidden="true" id="sky"></svg>
+      <div style="height:40px"></div>
+      <div class="roof"><div></div></div>
+      <div class="house"><div class="grid" id="grid"></div></div>
+      <div class="gate" id="gate">
+        <div class="slots" id="slots"></div>
+      </div>
+      <div class="ground"></div>
+    </div>
+    <footer><span>Notiert jeden Buchstaben im Heft. Der Reihe nach von Türchen 1 bis 9 ergeben sie das Codewort.</span><button class="ghost" id="reset">Neu starten</button></footer>
+  </section>
+</div>
+
+<div class="ov" id="ov"><div class="card" id="card" role="dialog" aria-modal="true"></div></div>
+<div class="snowf" id="snowf"></div>
+
+<script>
+{
+const WORD="GESCHENKE";
+const ORDER=[5,2,9,1,7,4,3,6,8];
+const N=s=>{s=String(s).trim().replace(/[−–]/g,'-').replace(/,/g,'.').replace(/\s/g,'');if(s==='')return NaN;const m=s.match(/^(-?[\d.]+)\/(-?[\d.]+)$/);return m?Number(m[1])/Number(m[2]):Number(s)};
+const eq=(a,b)=>Math.abs(a-b)<1e-9;
+const same=(v,a)=>v.length===a.length&&v.every((x,i)=>eq(x,a[i]));
+const sameAny=(v,a)=>same([...v].sort((x,y)=>x-y),[...a].sort((x,y)=>x-y));
+
+const PAGES={1:"Merkkasten S. 39, üben: S. 41 A4, S. 42 A10, S. 66 A13",2:"Merkkasten S. 44/45, üben: S. 64 A1, S. 65 A9",3:"Merkkasten S. 48/49, üben: S. 50 A7, A8, S. 64 A2",4:"Merkkasten S. 52/53, üben: S. 53 A4, S. 54 A9, S. 64 A5, A7",5:"Merkkasten S. 56, üben: S. 57 A5, S. 64 A3",6:"Merkkasten S. 56 Bsp. 2, üben: S. 57 A6, S. 58 A14",7:"Buch S. 59–61 (Problemlösen mit quadratischen Gleichungen)"};
+const TOPIC={1:"Formen umwandeln",2:"Grafisch lösen",3:"Einfache Gleichungen",4:"Satz von Vieta",5:"pq-Formel",6:"Anzahl der Lösungen",7:"Textaufgaben lösen"};
+
+const D=[
+{n:1,title:"Schneeballschlacht",chk:[1],
+ intro:"Ein Schneeball wird geworfen. Seine Flugbahn wird beschrieben durch die Funktion h mit",
+ eqn:"h(x) = −0,2 · (x + 1) · (x − 9)",note:"x: waagerechte Entfernung vom Werfer in m, h(x): Höhe in m",
+ locks:[
+  {q:"a) Gib die Nullstellen von h an. Wie weit fliegt der Schneeball?",f:["Weite ="],post:"m",ok:v=>eq(v[0],9),trap:v=>eq(v[0],-1)?"Das ist eine Nullstelle, aber der Schneeball fliegt nach vorne. Passt eine negative Weite?":eq(v[0],10)?"Der Schneeball startet beim Werfer, also bei x = 0.":null},
+  {q:"b) Bestimme die Normalform von h. In welcher Höhe verlässt der Schneeball die Hand?",f:["Höhe ="],post:"m",ok:v=>eq(v[0],1.8),trap:v=>eq(v[0],-9)||eq(v[0],9)?"Habt ihr den Faktor −0,2 vergessen?":eq(v[0],-1.8)?"Fast. Prüft das Vorzeichen.":null},
+  {q:"c) Bestimme den Scheitelpunkt S und die Scheitelpunktform von h. Gib S ein.",f:["S (","|"],post:")",ok:v=>same(v,[4,5]),trap:v=>eq(v[0],4)&&eq(v[1],-25)?"Die x-Koordinate stimmt. Habt ihr beim y-Wert den Faktor −0,2 vergessen?":eq(v[0],4)&&eq(v[1],-5)?"Die x-Koordinate stimmt. Prüft das Vorzeichen.":eq(v[0],4)?"Die x-Koordinate stimmt. Setzt x = 4 noch einmal in h ein.":null}],
+ tips:["Die Nullstellen stehen schon in den Klammern. Der Schneeball startet bei x = 0.","Normalform: Multipliziert zuerst (x + 1)(x − 9) aus. Dann alles mal (−0,2). Die Abwurfhöhe ist h(0).","Der Scheitelpunkt liegt genau in der Mitte zwischen den Nullstellen. Setzt diesen x-Wert in h ein."]},
+{n:2,title:"Schlittenbahn trifft Rampe",chk:[2],
+ intro:"Löse die Gleichungen grafisch. Zeichne dazu jeweils die Normalparabel und eine passende Gerade, im Heft oder mit GeoGebra.",
+ eqn:"a) x² = x + 6     b) x² = 2x − 3",
+ locks:[
+  {q:"a) Lies die Lösungen ab und mache im Heft die Probe.",f:["x₁ =","x₂ ="],ok:v=>sameAny(v,[-2,3]),trap:v=>sameAny(v,[2,-3])?"Fast. Die Vorzeichen sind vertauscht. Macht die Probe.":null},
+  {q:"b) Wie viele Lösungen hat x² = 2x − 3?",f:["Anzahl ="],ok:v=>eq(v[0],0),trap:v=>v[0]>0?"Zoomt hinein. Schneidet die Gerade y = 2x − 3 die Parabel wirklich?":null}],
+ tips:["Die Lösungen sind die x-Werte der Schnittpunkte von Parabel und Gerade.","a) Gerade y = x + 6, b) Gerade y = 2x − 3.","GeoGebra: f(x) = x² und g(x) = x + 6 eingeben, dann das Werkzeug „Schneide“."]},
+{n:3,title:"Einfach oder nicht?",chk:[3],
+ intro:"Entscheide, wie man die Gleichungen einfach lösen kann. Löse dann nur die einfachen Gleichungen im Heft.",
+ eqn:"",
+ locks:[
+  {q:"a) Wähle für jede Gleichung die passende Methode.",sel:[["A","3x² − 12x = 0"],["B","2x² − 50 = 0"],["C","(x + 1)² = 16"],["D","x² + 3x − 10 = 0"],["E","x² + 16 = 0"],["F","5x² = 20x"]],opts:["?","Ausklammern","Wurzelziehen","nicht einfach"],ans:["Ausklammern","Wurzelziehen","Wurzelziehen","nicht einfach","Wurzelziehen","Ausklammern"],
+   trap:v=>v[3]!=="nicht einfach"&&v[3]!=="?"?"Schaut euch D genau an. Dort kommen x², x und eine Zahl vor.":v[5]!=="Ausklammern"&&v[5]!=="?"?"Bringt bei F alles auf eine Seite.":v[4]!=="Wurzelziehen"&&v[4]!=="?"?"Bringt bei E die 16 auf die andere Seite. Welche Methode passt dann?":null},
+  {q:"b) Wie viele Lösungen haben die einfachen Gleichungen zusammen?",f:["Anzahl ="],ok:v=>eq(v[0],8),trap:v=>eq(v[0],6)?"Habt ihr durch x geteilt? Dann geht die Lösung x = 0 verloren.":eq(v[0],10)?"Hat x² + 16 = 0 wirklich Lösungen?":eq(v[0],7)?"Beim Wurzelziehen gibt es zwei Lösungen (±).":v[0]>=10?"Zählt D nicht mit. D ist keine einfache Gleichung.":null}],
+ tips:["Nur x² und eine Zahl → Wurzelziehen. Denkt an ±.","Nur x² und x → Ausklammern. Ein Produkt ist 0, wenn ein Faktor 0 ist.","Teilt nie durch x. Sonst verliert ihr die Lösung x = 0."]},
+{n:4,title:"Die Wichtel-Werkstatt",chk:[4],
+ intro:"Die Wichtel bauen Gleichungen aus ihren Lösungen.",
+ eqn:"",
+ locks:[
+  {q:"a) Die Gleichung x² + px + q = 0 hat die Lösungen −3 und 7. Bestimme p und q.",f:["p =","q ="],ok:v=>same(v,[-4,-21]),trap:v=>eq(v[0],4)?"Prüft p. Es gilt p = −(r + s).":eq(v[1],21)?"Prüft q. Es gilt q = r · s.":null},
+  {q:"b) Löse x² − x − 20 = 0 mithilfe einer Linearfaktorzerlegung.",f:["x₁ =","x₂ ="],ok:v=>sameAny(v,[5,-4]),trap:v=>sameAny(v,[-5,4])?"Fast. Macht die Probe. Die Vorzeichen sind vertauscht.":null}],
+ tips:["Hat x² + px + q = 0 die Lösungen r und s, dann gilt (x − r)(x − s) = 0.","Daraus folgt p = −(r + s) und q = r · s.","b) Sucht zwei Zahlen mit dem Produkt −20 und der Summe 1."]},
+{n:5,title:"Die pq-Glocke läutet",chk:[5],
+ intro:"Jetzt hilft nur noch die pq-Formel.",
+ eqn:"a) 2x² − 6x − 3,5 = 0     b) x² + 2x + 5 = 0",
+ locks:[
+  {q:"a) Löse die Gleichung mit der pq-Formel. Mache im Heft die Probe.",f:["x₁ =","x₂ ="],ok:v=>sameAny(v,[3.5,-0.5]),trap:v=>sameAny(v,[-3.5,0.5])?"Die Vorzeichen sind vertauscht. Vorne steht −p/2.":"Habt ihr zuerst durch 2 geteilt? Vor x² muss eine 1 stehen."},
+  {q:"b) Wie viele Lösungen hat die Gleichung?",f:["Anzahl ="],ok:v=>eq(v[0],0),trap:v=>"Berechnet zuerst den Wert unter der Wurzel."}],
+ tips:["Teilt zuerst durch 2. Vor x² muss eine 1 stehen.","x = −p/2 ± √((p/2)² − q)","Ist der Wert unter der Wurzel negativ, gibt es keine Lösung."]},
+{n:6,title:"Wie viele Lösungen?",chk:[6],
+ intro:"Die Diskriminante verrät es, ohne zu lösen.",
+ eqn:"",
+ locks:[
+  {q:"a) Bestimme den positiven Wert für k, für den x² + kx + 16 = 0 genau eine Lösung hat.",f:["k ="],ok:v=>eq(v[0],8),trap:v=>eq(v[0],4)?"Es gilt (k/2)² = 16. Also ist k/2 = 4. Und k?":eq(v[0],-8)?"Richtig gerechnet, aber gesucht ist der positive Wert.":eq(v[0],16)?"Die Diskriminante ist (p/2)² − q. Hier ist p = k.":null},
+  {q:"b) Die Gleichung x² − 6x + c = 0 soll keine Lösung haben. Bestimme die kleinste ganze Zahl c.",f:["c ="],ok:v=>eq(v[0],10),trap:v=>eq(v[0],9)?"Bei c = 9 ist die Diskriminante 0. Dann gibt es genau eine Lösung.":v[0]<9?"Die Diskriminante 9 − c muss negativ sein.":null},
+  {q:"c) Ein Rentier springt über einen Zaun. Seine Sprungbahn wird beschrieben durch h(x) = −x² + 4x (x und h(x) in m). Bestimme mit der Diskriminante die Höhe H, für die die Gleichung −x² + 4x = H genau eine Lösung hat. Überlegt im Heft, was H für den Sprung bedeutet.",f:["H ="],post:"m",ok:v=>eq(v[0],4),trap:v=>eq(v[0],2)?"x = 2 ist die Stelle. Gesucht ist die Höhe H.":eq(v[0],-4)?"Prüft das Vorzeichen. Eine Sprunghöhe ist positiv.":null}],
+ tips:["Diskriminante D = (p/2)² − q","D > 0 → zwei Lösungen, D = 0 → eine Lösung, D < 0 → keine Lösung. a) Hier ist p = k und q = 16.","c) Bringt alles auf eine Seite und multipliziert mit −1. Dann steht da x² − 4x + H = 0."]},
+{n:7,title:"Parabel-Detektive",chk:[1,6],
+ intro:"Ordne jeder Gleichung den passenden Graphen zu.",
+ eqn:"",graphs:true,
+ locks:[
+  {q:"a) Welcher Graph gehört zu welcher Gleichung?",sel:[["1","y = (x − 2)(x + 1)"],["2","y = −(x − 1)² + 4"],["3","y = x² + 2"],["4","y = (x + 2)²"]],opts:["?","A","B","C","D"],ans:["B","D","A","C"],
+   trap:v=>v[1]!=="D"&&v[1]!=="?"?"Gleichung 2 hat ein Minus vor der Klammer. Wie ist die Parabel geöffnet?":v[3]!=="C"&&v[3]!=="?"?"Bei (x + 2)² liegt der Scheitelpunkt bei x = −2.":null},
+  {q:"b) Für wie viele der vier Gleichungen hat y = 0 genau zwei Lösungen?",f:["Anzahl ="],ok:v=>eq(v[0],2),trap:v=>eq(v[0],3)?"Berührt eine Parabel die x-Achse nur, gibt es genau eine Lösung.":null}],
+ tips:["Faktorisierte Form: Die Nullstellen stehen in den Klammern.","Scheitelpunktform y = a(x − d)² + e: Der Scheitelpunkt ist S(d|e). Ein Minus vor der Klammer heißt nach unten geöffnet.","Zwei Lösungen heißt zwei Schnittpunkte mit der x-Achse."]},
+{n:8,title:"Fehler-Detektive",chk:[5],
+ intro:"Oberwichtel Quadrix hat eine Gleichung gelöst. Leider steckt ein Fehler darin.",
+ eqn:"",code:["(1)   3x² − 12x − 15 = 0     | : 3","(2)   x² − 4x − 5 = 0","(3)   p = −4   und   q = −5","(4)   x = 2 ± √(4 − 5)","(5)   x = 2 ± √(−1)","(6)   Die Gleichung hat keine Lösung."],
+ locks:[
+  {q:"a) In welcher Zeile steckt der Fehler?",f:["Zeile"],ok:v=>eq(v[0],4),trap:v=>eq(v[0],2)||eq(v[0],3)?"Diese Zeile stimmt. Schaut weiter unten.":eq(v[0],5)||eq(v[0],6)?"Der Fehler passiert schon früher. Diese Zeile ist nur eine Folge.":null},
+  {q:"b) Löse richtig. Gib die größere Lösung ein.",f:["x ="],ok:v=>eq(v[0],5),trap:v=>eq(v[0],-1)?"Das ist die kleinere Lösung.":null}],
+ tips:["Prüft jede Zeile einzeln mit der pq-Formel.","x = −p/2 ± √((p/2)² − q). Was ist (p/2)² − q mit q = −5?","Minus mal Minus ergibt Plus."]}
+,
+{n:9,title:"Wichtel-Textaufgaben",chk:[7],
+ intro:"Stelle zu jeder Aufgabe eine Gleichung auf und löse sie im Heft. Prüfe am Ende, ob jede Lösung zur Situation passt.",
+ eqn:"",
+ locks:[
+  {q:"a) Ein rechteckiges Geschenkpapier ist 10 cm länger als breit. Es hat einen Flächeninhalt von 600 cm². Wie breit ist das Papier?",f:["Breite ="],post:"cm",ok:v=>eq(v[0],20),trap:v=>eq(v[0],-30)?"Das ist eine Lösung der Gleichung. Kann eine Breite negativ sein?":eq(v[0],30)?"Das ist die Länge. Gesucht ist die Breite.":null},
+  {q:"b) Bei einer Wichtel-Party schenkt jede Person jeder anderen Person ein kleines Geschenk. Insgesamt werden 90 Geschenke verteilt. Wie viele Personen sind auf der Party?",f:["Personen ="],ok:v=>eq(v[0],10),trap:v=>eq(v[0],-9)?"Kann es eine negative Anzahl von Personen geben?":eq(v[0],9)?"Prüft mit 9 Personen. Wie viele Geschenke verteilt jede Person?":eq(v[0],45)||eq(v[0],90)?"Nennt die Anzahl der Personen x. Wie viele Geschenke verschenkt dann eine Person?":null}],
+ tips:["Gesuchte Größe x nennen. Andere Größen mit x ausdrücken. Gleichung aufstellen. In Normalform bringen und lösen. Prüfen, ob die Lösung passt.","a) Breite x, Länge x + 10. Fläche = Breite · Länge.","b) Bei x Personen verschenkt jede Person x − 1 Geschenke."]}
+];
+
+const GR={A:x=>x*x+2,B:x=>(x-2)*(x+1),C:x=>(x+2)**2,D:x=>-((x-1)**2)+4};
+function graph(f){
+  const W=200,H=170,x0=-5,x1=5,y0=-3,y1=6,X=x=>(x-x0)/(x1-x0)*W,Y=y=>H-(y-y0)/(y1-y0)*H;
+  let g='';for(let i=x0;i<=x1;i++)g+=`<line x1="${X(i)}" y1="0" x2="${X(i)}" y2="${H}" stroke="#eee"/>`;
+  for(let j=y0;j<=y1;j++)g+=`<line x1="0" y1="${Y(j)}" x2="${W}" y2="${Y(j)}" stroke="#eee"/>`;
+  g+=`<line x1="0" y1="${Y(0)}" x2="${W}" y2="${Y(0)}" stroke="#555"/><line x1="${X(0)}" y1="0" x2="${X(0)}" y2="${H}" stroke="#555"/><text x="${W-6}" y="${Y(0)-4}" font-size="10" fill="#555">x</text><text x="${X(0)+5}" y="10" font-size="10" fill="#555">y</text>`;
+  for(let i=x0+1;i<x1;i++)if(i)g+=`<text x="${X(i)}" y="${Y(0)+12}" font-size="9" text-anchor="middle" fill="#555">${String(i).replace('-','−')}</text>`;
+  for(let j=y0+1;j<y1;j++)if(j)g+=`<text x="${X(0)-4}" y="${Y(j)+3}" font-size="9" text-anchor="end" fill="#555">${String(j).replace('-','−')}</text>`;
+  let p='';for(let x=x0;x<=x1+1e-9;x+=.05){const y=f(x);p+=(p?'L':'M')+X(x).toFixed(1)+' '+Y(Math.max(y0-2,Math.min(y1+2,y))).toFixed(1)}
+  return `<svg viewBox="0 0 ${W} ${H}" role="img">${g}<path d="${p}" fill="none" stroke="#a8293a" stroke-width="2.5"/></svg>`;
+}
+
+let S;const KEY="tor-ferien-10d-v2";
+function fresh(){return{group:"",start:0,end:0,jokers:3,doors:{},done:false,bonus:0}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function ds(n){return S.doors[n]||(S.doors[n]={l:[],wrong:0,tips:0,tipOpen:false})}
+const isOpen=n=>{const d=D[n-1];return d.locks.every((_,i)=>ds(n).l[i])};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+const $=id=>document.getElementById(id);
+function chips(){
+  $('cGroup').textContent=S.group||'Gruppe';
+  $('cJoker').textContent='Joker '+('❄'.repeat(S.jokers)||'0');
+  const m=S.start?Math.floor(((S.end||Date.now())-S.start)/60000):0;$('cTime').textContent=m+' min';
+}
+function render(){
+  $('start').hidden=!!S.start;$('game').hidden=!S.start;chips();
+  $('grid').innerHTML=ORDER.map(n=>{const o=isOpen(n),d=D[n-1],part=!o&&ds(n).l.some(Boolean);
+    return `<button class="door${o?' open':''}${part?' part':''}" data-n="${n}" aria-label="Türchen ${n}">${o?`<span class="ok">Türchen ${n}</span><span class="n">${WORD[n-1]}</span>`:`<span class="n">${n}</span><span class="t">${d.title}</span>`}</button>`}).join('');
+  const all=D.every(d=>isOpen(d.n));
+  $('slots').innerHTML=D.map(d=>`<div class="slot">${isOpen(d.n)?'✓':''}<small>${d.n}</small></div>`).join('')+
+   (all?`<button class="gbtn" id="fin">${S.done?'Ergebnis ansehen':'Codewort eingeben'}</button>`:'');
+  if(all)$('fin').onclick=final;
+}
+function sky(){let s='';for(let i=0;i<40;i++){s+=`<circle cx="${(i*37)%100}" cy="${(i*23)%42}" r="${.25+(i%3)*.15}" fill="#fff" opacity=".7"/>`}
+  s+='<path d="M0 60 L12 38 L24 60Z M76 60 L88 34 L100 60Z" fill="#163126"/>';$('sky').innerHTML=s}
+
+function open(n){
+  const d=D[n-1],st=ds(n);
+  const locks=d.locks.map((L,i)=>{
+    const done=st.l[i];
+    let inner;
+    if(L.sel){inner=`<div class="tbl">${L.sel.map((r,j)=>`<span class="k">${r[0]}</span><span>${r[1]}</span><select id="s${n}_${i}_${j}" ${done?'disabled':''}>${L.opts.map(o=>`<option${done&&L.ans[j]===o?' selected':''}>${o}</option>`).join('')}</select>`).join('')}</div>`}
+    else inner=`<div class="fields">${L.f.map((l,j)=>`<label>${l}<input id="f${n}_${i}_${j}" inputmode="text" autocomplete="off" value="${done&&st.v&&st.v[i]?esc(st.v[i][j]):''}" ${done?'disabled':''}></label>`).join('')}${L.post?`<span style="font-weight:800">${L.post}</span>`:''}</div>`;
+    return `<div class="lock${done?' done':''}" id="L${n}_${i}"><p><b>${L.q}</b></p>${inner}
+      <div class="row">${done?'<span class="msg good">🔓 Schloss offen</span>':`<button class="chk" data-i="${i}">Prüfen</button><span class="msg" id="m${n}_${i}" aria-live="polite"></span>`}</div></div>`}).join('');
+  const graphs=d.graphs?`<div class="graphs">${Object.keys(GR).map(k=>`<figure>${graph(GR[k])}<figcaption>${k}</figcaption></figure>`).join('')}</div>`:'';
+  const code=d.code?`<div class="code">${d.code.map(c=>`<span>${c}</span>`).join('')}</div>`:'';
+  const tip=st.tipOpen?`<div class="tip"><b>❄ Tipp</b><ul>${d.tips.map(t=>`<li>${t}</li>`).join('')}</ul></div>`:'';
+  const o=isOpen(n);
+  $('card').innerHTML=`<div class="hd ${n%2?'':'g'}"><h2>Türchen ${n} · ${d.title}</h2><button class="ghost" id="x" aria-label="Schließen">✕</button></div>
+   <div class="bd">${o?`<div class="big">Buchstabe ${WORD[n-1]}</div><p style="text-align:center">Geschafft! Notiert den Buchstaben.</p>`:''}
+   <p class="intro">${d.intro}</p>${d.eqn?`<div class="eq">${d.eqn}</div>`:''}${d.note?`<p style="margin:-4px 0 8px;color:var(--mut)">${d.note}</p>`:''}${code}${graphs}${locks}${tip}
+   <div class="row">${!o&&!st.tipOpen?`<button class="light" id="tipb">${S.jokers>0?'Joker einsetzen und Tipp holen':'Keine Joker mehr. Fragt eure Lehrerin.'}</button>`:'<span></span>'}<button class="gbtn" id="back">Zurück zum Kalender</button></div></div>`;
+  $('ov').classList.add('on');
+  $('x').onclick=$('back').onclick=close;
+  const tb=$('tipb');if(tb)tb.onclick=()=>{if(S.jokers<1)return;S.jokers--;st.tipOpen=true;st.tips++;save();open(n);chips()};
+  $('card').querySelectorAll('.chk').forEach(b=>b.onclick=()=>check(n,+b.dataset.i));
+  $('card').querySelectorAll('input').forEach(inp=>inp.onkeydown=e=>{if(e.key==='Enter'){const i=+inp.id.split('_')[1];check(n,i)}});
+  $('card').scrollIntoView?.({block:'start'});
+}
+function close(){$('ov').classList.remove('on');render()}
+function check(n,i){
+  const L=D[n-1].locks[i],st=ds(n),m=$(`m${n}_${i}`);let good=false,hint=null;
+  if(L.sel){const v=L.sel.map((_,j)=>$(`s${n}_${i}_${j}`).value);
+    if(v.includes('?')){m.className='msg bad';m.textContent='Wählt bei jeder Zeile etwas aus.';return}
+    good=v.every((x,j)=>x===L.ans[j]);if(!good){hint=L.trap&&L.trap(v);const r=v.filter((x,j)=>x===L.ans[j]).length;hint=(hint?hint+' ':'')+`${r} von ${v.length} sind richtig.`}}
+  else{const raw=L.f.map((_,j)=>$(`f${n}_${i}_${j}`).value.trim()),v=raw.map(N);(st.v||(st.v={}))[i]=raw;
+    if(v.some(isNaN)){m.className='msg bad';m.textContent='Bitte in jedes Feld eine Zahl eingeben.';return}
+    good=L.ok(v);if(!good)hint=L.trap&&L.trap(v)}
+  if(good){st.l[i]=true;save();open(n);if(isOpen(n))snow(40);render()}
+  else{st.wrong++;save();m.className='msg bad';m.textContent='❌ Noch nicht. '+(hint||'Prüft eure Rechnung im Heft.')}
+}
+function final(){
+  if(S.done){result();return}
+  $('card').innerHTML=`<div class="hd"><h2>Das Tor</h2><button class="ghost" id="x">✕</button></div><div class="bd">
+   <p class="intro">Alle neun Türchen sind offen. Wie lautet das Codewort?</p>
+   <div class="fields"><input id="cw" style="width:220px;text-transform:uppercase" autocomplete="off"><button class="chk" id="cwb">Tor öffnen</button></div><p class="msg" id="cwm"></p></div>`;
+  $('ov').classList.add('on');$('x').onclick=close;
+  const go=()=>{if($('cw').value.trim().toUpperCase()===WORD){S.done=true;S.end=Date.now();save();snow(160);result()}else{$('cwm').className='msg bad';$('cwm').textContent='Das Tor bleibt zu. Ordnet die Buchstaben nach den Türchen-Nummern 1 bis 9.'}};
+  $('cwb').onclick=go;$('cw').onkeydown=e=>{if(e.key==='Enter')go()};
+}
+function result(){
+  const mins=Math.round((S.end-S.start)/60000);
+  const score={1:0,2:0,3:0,4:0,5:0,6:0,7:0};
+  D.forEach(d=>{const s=ds(d.n);d.chk.forEach(c=>score[c]+=s.wrong+2*s.tips)});
+  const stars=x=>x===0?3:x<=2?2:1;
+  const plan=Object.keys(TOPIC).map(k=>{const s=stars(score[k]);return `<div><span><b>${k}. ${TOPIC[k]}</b></span><span class="st" aria-label="${s} von 3 Sternen">${'★'.repeat(s)}${'☆'.repeat(3-s)}</span>${s<3?`<span class="pg">${PAGES[k]}</span>`:''}</div>`}).join('');
+  $('card').innerHTML=`<div class="hd g"><h2>Das Tor ist offen!</h2><button class="ghost" id="x">✕</button></div><div class="bd">
+   <div class="big">Frohe Weihnachten, ${esc(S.group)}!</div>
+   <p style="text-align:center">Ihr habt das Codewort in <b>${mins} Minuten</b> geknackt. Zeigt diesen Bildschirm eurer Lehrerin und macht einen Screenshot von eurem Übungsplan.</p>
+   <h3 style="color:var(--red);margin-top:16px">Euer Übungsplan bis zur Klassenarbeit</h3>
+   <p style="margin:4px 0">Die Sterne zeigen, wie sicher ihr wart. Die Nummern 1 bis 6 passen zur Checkliste im Check-out.</p>
+   <div class="plan">${plan}</div>
+   ${bonusHtml()}
+   <div class="row"><span></span><button class="gbtn" id="back">Zum Kalender</button></div></div>`;
+  $('ov').classList.add('on');$('x').onclick=$('back').onclick=close;
+  const bb=$('bb');if(bb)bb.onclick=()=>{const b=BON[S.bonus|0],v=N($('bw').value),m=$('bm');
+    if(eq(v,b.a)){S.bonus=(S.bonus|0)+1;save();snow(80);result()}else{m.className='msg bad';m.textContent='❌ '+(b.trap([v])||'Noch nicht. Stellt zuerst eine Gleichung auf und löst sie im Heft.')}};
+  const bw=$('bw');if(bw)bw.onkeydown=e=>{if(e.key==='Enter')bb.click()};
+}
+const BON=[
+ {t:"Goldenes Bonustürchen 1",q:"Ein rechteckiger Stand auf dem Weihnachtsmarkt hat einen Umfang von 26 m und einen Flächeninhalt von 40 m². Bestimme die Länge der längeren Seite.",l:"Länge =",u:"m",a:8,trap:v=>eq(v[0],5)?"Das ist die kürzere Seite.":eq(v[0],13)?"13 m ist der halbe Umfang, also Länge + Breite.":null},
+ {t:"Goldenes Bonustürchen 2",q:"Die Wichtel nummerieren ihre Geschenke. Multipliziert man zwei aufeinanderfolgende natürliche Zahlen, erhält man 156. Bestimme die kleinere der beiden Zahlen.",l:"Zahl =",u:"",a:12,trap:v=>eq(v[0],-13)||eq(v[0],-12)?"Natürliche Zahlen sind nicht negativ.":eq(v[0],13)?"Das ist die größere Zahl.":null}];
+function bonusHtml(){const k=S.bonus|0;
+  const done=k?`<p class="msg good" style="margin-top:14px">⭐ ${k===1?'Bonustürchen 1':'Beide Bonustürchen'} geschafft!</p>`:'';
+  if(k>=BON.length)return done;const b=BON[k];
+  return done+`<div class="lock" style="border-color:var(--gold);background:#fff8e6;margin-top:16px"><p><b>★ ${b.t}</b></p>
+  <p>${b.q}</p>
+  <div class="fields"><label>${b.l}<input id="bw" inputmode="text" autocomplete="off"></label><span style="font-weight:800">${b.u}</span><button class="chk" id="bb">Prüfen</button></div><p class="msg" id="bm" aria-live="polite"></p></div>`}
+function snow(k){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const f=$('snowf');
+  for(let i=0;i<k;i++){const e=document.createElement('i');e.style.left=Math.random()*100+'vw';const d=2+Math.random()*3;e.style.animationDuration=d+'s';e.style.animationDelay=Math.random()*1.5+'s';const s=4+Math.random()*7;e.style.width=e.style.height=s+'px';f.appendChild(e);setTimeout(()=>e.remove(),(d+1.6)*1000)}}
+
+$('go').onclick=()=>{const g=$('gName').value.trim();if(!g){$('gName').focus();$('gName').placeholder='Bitte zuerst einen Namen eingeben';return}S.group=g;S.start=Date.now();save();render();snow(50)};
+$('gName').onkeydown=e=>{if(e.key==='Enter')$('go').click()};
+$('grid').onclick=e=>{const b=e.target.closest('.door');if(b)open(+b.dataset.n)};
+let rc=0;$('reset').onclick=()=>{rc++;if(rc<2){$('reset').textContent='Wirklich? Alles geht verloren. Nochmal tippen.';setTimeout(()=>{rc=0;$('reset').textContent='Neu starten'},4000);return}S=fresh();save();rc=0;$('reset').textContent='Neu starten';render()};
+$('ov').onclick=e=>{if(e.target.id==='ov')close()};
+document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+setInterval(chips,30000);
+
+function start(data){
+  S=fresh();
+  try{const raw=localStorage.getItem(KEY);if(raw)S=Object.assign(fresh(),JSON.parse(raw))}catch(e){}
+  if(data&&data.start)S=Object.assign(fresh(),data);
+  window.claude?.hot?.snapshot?.(()=>S);
+  sky();render();
+}
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
